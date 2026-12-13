@@ -1,8 +1,6 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-:root {
+@theme {
   --color-cream: #f8f4ee;
   --color-cream-deep: #f1e9dd;
   --color-espresso: #231712;
@@ -12,31 +10,37 @@
   --color-charcoal: #1c1613;
   --color-sand: #e5ddd3;
   --color-sand-dark: #d6cab9;
+}
+
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+}
+
+:root {
   color-scheme: light;
 }
 
-@layer base {
-  html {
-    scroll-behavior: smooth;
-  }
+html {
+  scroll-behavior: smooth;
+}
 
-  body {
-    background-color: var(--color-cream);
-    color: var(--color-charcoal);
-    font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-    text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased;
-  }
+body {
+  background-color: var(--color-cream);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
 
-  ::selection {
-    background-color: var(--color-gold);
-    color: #fff;
-  }
+::selection {
+  background-color: var(--color-gold);
+  color: #fff;
+}
 
-  :focus-visible {
-    outline: 2px solid var(--color-gold);
-    outline-offset: 3px;
-  }
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
 }
 
 @keyframes vb-fade-in {
